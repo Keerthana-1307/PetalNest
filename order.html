@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Order | PetalNest</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#6b1244">
+    <meta name="description" content="Fresh Flowers & Plants for all occasions">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/png" href="./icons/icon-192x192.png">
+    <link rel="apple-touch-icon" href="./icons/icon-192x192.png">
+</head>
+
+<body onload="loadCart()">
+
+<header>
+    <h1>Place Your Order 🌸</h1>
+    <p>Complete your purchase</p>
+</header>
+
+<nav>
+    <a href="./index.html">Home</a>
+    <a href="./plants.html">Available Plants</a>
+    <a href="./about.html">About Us</a>
+</nav>
+
+<section class="order-page">
+    <form class="order-form" onsubmit="placeOrder(); return false;">
+
+        <div class="form-group">
+            <label>Customer Name</label>
+            <input type="text" required>
+        </div>
+
+        <div class="form-group">
+            <label>Contact Number</label>
+            <input type="tel" required>
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email">
+        </div>
+
+        <div class="form-group">
+            <label>Selected Plants</label>
+            <select id="plants" multiple required></select>
+        </div>
+
+        <div class="form-group">
+            <label>Quantity (per plant)</label>
+            <select required>
+                <option value="">Select quantity</option>
+                <option>1 bunch</option>
+                <option>2 bunch</option>
+                <option>3 bunch</option>
+                <option>4 bunch</option>
+                <option>5 bunch</option>
+                <option>Mixed Bouquet</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Delivery Address</label>
+            <textarea rows="3" required></textarea>
+        </div>
+
+        <div class="form-buttons">
+            <a href="./plants.html" class="back-btn">⬅ Back</a>
+            <button type="submit" class="submit-btn">Place Order</button>
+        </div>
+
+    </form>
+</section>
+
+<footer>
+    <p>© 2026 PetalNest Florist</p>
+</footer>
+
+<script>
+function loadCart() {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let select = document.getElementById("plants");
+
+    if (cart.length === 0) {
+        let opt = document.createElement("option");
+        opt.text = "No plants selected";
+        select.add(opt);
+    } else {
+        cart.forEach(item => {
+            let opt = document.createElement("option");
+            opt.text = item;
+            opt.selected = true;
+            select.add(opt);
+        });
+    }
+}
+
+function placeOrder() {
+    alert("🌸 Order placed successfully!");
+    localStorage.clear();
+    window.location.href = "./index.html";
+}
+
+// PWA Service Worker Registration
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+            .then(registration => {
+                console.log('Service Worker registered');
+            })
+            .catch(error => {
+                console.log('Service Worker registration failed:', error);
+            });
+    });
+}
+</script>
+
+</body>
+</html>

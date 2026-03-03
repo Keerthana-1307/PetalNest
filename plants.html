@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Available Plants | PetalNest</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#6b1244">
+    <meta name="description" content="Fresh Flowers & Plants for all occasions">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/png" href="./icons/icon-192x192.png">
+    <link rel="apple-touch-icon" href="./icons/icon-192x192.png">
+</head>
+<body>
+
+<header>
+    <h1>Available Plants 🌿</h1>
+</header>
+
+<nav>
+    <a href="./index.html">Home</a>
+    <a href="./plants.html">Available Plants</a>
+    <a href="./about.html">About Us</a>
+</nav>
+
+<section class="shop">
+    <div class="products">
+
+        <div class="product">
+            <img src="./images/rose.jpg" alt="Rose Plant">
+            <h3>Rose Plant</h3>
+            <p>₹499</p>
+            <button onclick="addToCart('Rose Plant')">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="./images/sunflower.jpg" alt="Sunflower Plant">
+            <h3>Sunflower Plant</h3>
+            <p>₹399</p>
+            <button onclick="addToCart('Sunflower Plant')">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="./images/tulip.jpg" alt="Tulip Plant">
+            <h3>Tulip Plant</h3>
+            <p>₹599</p>
+            <button onclick="addToCart('Tulip Plant')">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="./images/lily.jpg" alt="Lily Plant">
+            <h3>Lily Plant</h3>
+            <p>₹549</p>
+            <button onclick="addToCart('Lily Plant')">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="./images/orchid.jpg" alt="Orchid Plant">
+            <h3>Orchid Plant</h3>
+            <p>₹799</p>
+            <button onclick="addToCart('Orchid Plant')">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="./images/jasmine.jpg" alt="Jasmine Plant">
+            <h3>Jasmine Plant</h3>
+            <p>₹299</p>
+            <button onclick="addToCart('Jasmine Plant')">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="./images/lotus.jpg" alt="Lotus Plant">
+            <h3>Lotus Plant</h3>
+            <p>₹349</p>
+            <button onclick="addToCart('Lotus Plant')">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="./images/marigold.jpg" alt="Marigold Plant">
+            <h3>Marigold Plant</h3>
+            <p>₹249</p>
+            <button onclick="addToCart('Marigold Plant')">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="./images/daisy.jpg" alt="Daisy Plant">
+            <h3>Daisy Plant</h3>
+            <p>₹329</p>
+            <button onclick="addToCart('Daisy Plant')">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="./images/hibiscus.jpg" alt="Hibiscus Plant">
+            <h3>Hibiscus Plant</h3>
+            <p>₹399</p>
+            <button onclick="addToCart('Hibiscus Plant')">Add to Cart</button>
+        </div>
+
+    </div>
+
+    <br>
+    <a href="./order.html" class="order-btn">Proceed to Order</a>
+</section>
+
+<footer>
+    <p>© 2026 PetalNest Florist</p>
+</footer>
+
+<script>
+function addToCart(item) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    if (!cart.includes(item)) {
+        cart.push(item);
+        localStorage.setItem("cart", JSON.stringify(cart));
+        alert("✅ " + item + " added to cart");
+    } else {
+        alert("ℹ️ " + item + " is already in cart");
+    }
+}
+
+// PWA Service Worker Registration
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+            .then(registration => {
+                console.log('Service Worker registered');
+            })
+            .catch(error => {
+                console.log('Service Worker registration failed:', error);
+            });
+    });
+}
+</script>
+
+</body>
+</html>

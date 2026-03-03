@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offline | PetalNest</title>
+    <link rel="stylesheet" href="./style.css">
+    <meta name="theme-color" content="#6b1244">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/png" href="./icons/icon-192x192.png">
+</head>
+<body>
+    <header>
+        <h1>🌸 PetalNest Florist</h1>
+        <p>You're currently offline</p>
+    </header>
+    
+    <nav>
+        <a href="./index.html">Home</a>
+        <a href="./plants.html">Plants</a>
+        <a href="./about.html">About</a>
+    </nav>
+    
+    <section class="about">
+        <div class="about-content">
+            <h2>Offline Mode</h2>
+            <p>You're currently offline. Some features may be limited.</p>
+            <p>You can still browse our available plants and view our shop details.</p>
+            <p>Connect to the internet to place orders and see the latest updates.</p>
+            
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="./index.html">Home Page</a></li>
+                <li><a href="./plants.html">Available Plants</a></li>
+                <li><a href="./about.html">About Us</a></li>
+            </ul>
+        </div>
+    </section>
+    
+    <footer>
+        <p>© 2026 PetalNest Florist | Offline Mode</p>
+    </footer>
+    
+    <script>
+        // Check if we're back online
+        window.addEventListener('online', () => {
+            window.location.reload();
+        });
+    </script>
+</body>
+</html>
